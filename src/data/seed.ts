@@ -1,0 +1,648 @@
+import type {
+  BlogPost,
+  ClinicSettings,
+  Department,
+  Doctor,
+  FAQItem,
+  GalleryItem,
+  ServiceItem,
+  Testimonial,
+} from '../types/clinic';
+import {
+  ADDRESS,
+  CLINIC_NAME,
+  DEFAULT_HOURS,
+  EMAIL,
+  PHONE,
+  SOCIAL_LINKS,
+  WHATSAPP_NUMBER,
+} from '../config';
+
+/*
+ * SAMPLE DATA ONLY:
+ * All departments, doctors, services, gallery items, testimonials, FAQs, and blog articles
+ * in this file are fictional sample data created for demonstration and initial localStorage seeding.
+ * No real-person credentials, medical awards, or institutional rankings are claimed.
+ */
+
+export const SEED_DEPARTMENTS: Department[] = [
+  {
+    id: 'dept-general-medicine',
+    name: 'General & Family Medicine',
+    shortDescription: 'Primary consultations, seasonal illness care, and long-term chronic wellness management.',
+    overview:
+      'Our General Medicine team serves as your first point of contact for acute fevers, respiratory infections, diabetes care, hypertension monitoring, and annual preventive checkups.',
+    photoSeed: 'clinic-general-care',
+    floorLocation: 'Ground Floor · Wing A',
+  },
+  {
+    id: 'dept-pediatrics',
+    name: 'Pediatrics & Child Health',
+    shortDescription: 'Gentle growth tracking, routine immunizations, and acute pediatric care in a calm space.',
+    overview:
+      'Designed to put infants, toddlers, and adolescents at ease, our pediatric wing supports developmental milestones, nutrition counseling, and timely vaccination schedules.',
+    photoSeed: 'clinic-pediatrics-calm',
+    floorLocation: 'Ground Floor · Wing B',
+  },
+  {
+    id: 'dept-womens-health',
+    name: 'Women’s Health & Gynecology',
+    shortDescription: 'Compassionate antenatal care, hormonal wellness, and routine preventive screenings.',
+    overview:
+      'We offer private, unhurried consultations covering reproductive health, prenatal guidance, PCOS support, and midlife wellness with dedicated nursing assistance.',
+    photoSeed: 'clinic-womens-care',
+    floorLocation: 'First Floor · Suite 102',
+  },
+  {
+    id: 'dept-cardiology',
+    name: 'Preventive Cardiology',
+    shortDescription: 'Non-invasive cardiac assessments, ECG screening, and blood pressure optimization.',
+    overview:
+      'Focused on early detection and steady lifestyle guidance, our cardiology desk conducts resting ECGs, lipid risk reviews, and post-recovery cardiac follow-ups.',
+    photoSeed: 'clinic-heart-wellness',
+    floorLocation: 'First Floor · Suite 105',
+  },
+  {
+    id: 'dept-dermatology',
+    name: 'Dermatology & Skin Wellness',
+    shortDescription: 'Evidence-based clinical care for eczema, acne, scalp health, and skin allergies.',
+    overview:
+      'Our dermatologists combine careful clinical examination with practical, barrier-friendly treatment plans tailored to humid coastal climates and sensitive skin.',
+    photoSeed: 'clinic-skin-botanical',
+    floorLocation: 'Second Floor · Suite 201',
+  },
+  {
+    id: 'dept-orthopedics',
+    name: 'Orthopedics & Physiotherapy',
+    shortDescription: 'Joint mobility evaluations, posture rehabilitation, and sports recovery programs.',
+    overview:
+      'From desk-related neck strain to knee osteoarthritis and minor sprains, our orthopedic physicians and physiotherapists collaborate on sustainable movement recovery.',
+    photoSeed: 'clinic-physio-movement',
+    floorLocation: 'Second Floor · Suite 204',
+  },
+];
+
+export const SEED_DOCTORS: Doctor[] = [
+  {
+    id: 'doc-ananya-rao',
+    name: 'Dr. Ananya Rao',
+    photoSeed: 'doctor-ananya-care',
+    qualifications: 'MBBS, MD (General Medicine)',
+    specialization: 'Internal Medicine & Chronic Care',
+    departmentId: 'dept-general-medicine',
+    yearsExperience: 14,
+    consultationTimings: {
+      monday: '09:00 AM – 01:30 PM',
+      tuesday: '09:00 AM – 01:30 PM',
+      wednesday: '09:00 AM – 01:30 PM',
+      thursday: '04:00 PM – 07:30 PM',
+      friday: '09:00 AM – 01:30 PM',
+      saturday: '09:30 AM – 01:00 PM',
+      sunday: 'Closed',
+    },
+    availabilityStatus: 'available',
+    fee: 650,
+    bio: 'Dr. Ananya Rao focuses on unhurried primary consultations, adult metabolic health, thyroid balance, and preventive annual checkups for multi-generational families.',
+  },
+  {
+    id: 'doc-karthik-subramanian',
+    name: 'Dr. Karthik Subramanian',
+    photoSeed: 'doctor-karthik-clinic',
+    qualifications: 'MBBS, DNB (Family Medicine)',
+    specialization: 'Family Practice & Preventive Diagnostics',
+    departmentId: 'dept-general-medicine',
+    yearsExperience: 10,
+    consultationTimings: {
+      monday: '04:00 PM – 08:00 PM',
+      tuesday: '04:00 PM – 08:00 PM',
+      wednesday: '04:00 PM – 08:00 PM',
+      thursday: '09:00 AM – 01:00 PM',
+      friday: '04:00 PM – 08:00 PM',
+      saturday: '02:00 PM – 06:00 PM',
+      sunday: '09:30 AM – 12:30 PM',
+    },
+    availabilityStatus: 'available',
+    fee: 600,
+    bio: 'Dr. Karthik Subramanian supports patients with acute respiratory care, travel immunizations, and practical nutrition-led management of blood sugar and blood pressure.',
+  },
+  {
+    id: 'doc-meera-krishnan',
+    name: 'Dr. Meera Krishnan',
+    photoSeed: 'doctor-meera-pediatrics',
+    qualifications: 'MBBS, MD (Pediatrics)',
+    specialization: 'Child Growth & Immunization Care',
+    departmentId: 'dept-pediatrics',
+    yearsExperience: 12,
+    consultationTimings: {
+      monday: '09:30 AM – 01:00 PM',
+      tuesday: '09:30 AM – 01:00 PM',
+      wednesday: '04:30 PM – 07:30 PM',
+      thursday: '09:30 AM – 01:00 PM',
+      friday: '09:30 AM – 01:00 PM',
+      saturday: '09:30 AM – 01:30 PM',
+      sunday: 'Closed',
+    },
+    availabilityStatus: 'available',
+    fee: 700,
+    bio: 'Dr. Meera Krishnan works closely with new parents on newborn feeding, childhood allergies, respiratory care, and calm, well-paced routine vaccination visits.',
+  },
+  {
+    id: 'doc-kavitha-nair',
+    name: 'Dr. Kavitha Nair',
+    photoSeed: 'doctor-kavitha-womens',
+    qualifications: 'MBBS, MS (Obstetrics & Gynecology)',
+    specialization: 'Antenatal & Women’s Wellness',
+    departmentId: 'dept-womens-health',
+    yearsExperience: 15,
+    consultationTimings: {
+      monday: '10:00 AM – 02:00 PM',
+      tuesday: '04:00 PM – 07:30 PM',
+      wednesday: '10:00 AM – 02:00 PM',
+      thursday: '10:00 AM – 02:00 PM',
+      friday: '04:00 PM – 07:30 PM',
+      saturday: '10:00 AM – 01:00 PM',
+      sunday: 'Closed',
+    },
+    availabilityStatus: 'by-appointment',
+    fee: 800,
+    bio: 'Dr. Kavitha Nair provides attentive care across pregnancy planning, menstrual health, PCOS management, and gentle preventive screenings for women at every life stage.',
+  },
+  {
+    id: 'doc-arvind-menon',
+    name: 'Dr. Arvind Menon',
+    photoSeed: 'doctor-arvind-heart',
+    qualifications: 'MBBS, MD, DM (Cardiology)',
+    specialization: 'Non-Invasive & Preventive Cardiology',
+    departmentId: 'dept-cardiology',
+    yearsExperience: 16,
+    consultationTimings: {
+      monday: '05:00 PM – 08:00 PM',
+      tuesday: '09:00 AM – 12:30 PM',
+      wednesday: 'Closed',
+      thursday: '05:00 PM – 08:00 PM',
+      friday: '09:00 AM – 12:30 PM',
+      saturday: '09:30 AM – 01:00 PM',
+      sunday: 'Closed',
+    },
+    availabilityStatus: 'available',
+    fee: 950,
+    bio: 'Dr. Arvind Menon specializes in early cardiovascular risk assessment, echocardiogram interpretation, hypertension control, and cardiac rehabilitation guidance.',
+  },
+  {
+    id: 'doc-priya-venkatesh',
+    name: 'Dr. Priya Venkatesh',
+    photoSeed: 'doctor-priya-skin',
+    qualifications: 'MBBS, MD (Dermatology)',
+    specialization: 'Clinical Dermatology & Hair Care',
+    departmentId: 'dept-dermatology',
+    yearsExperience: 9,
+    consultationTimings: {
+      monday: '10:30 AM – 01:30 PM',
+      tuesday: '10:30 AM – 01:30 PM',
+      wednesday: '04:00 PM – 07:30 PM',
+      thursday: '10:30 AM – 01:30 PM',
+      friday: '10:30 AM – 01:30 PM',
+      saturday: '11:00 AM – 03:00 PM',
+      sunday: 'Closed',
+    },
+    availabilityStatus: 'available',
+    fee: 700,
+    bio: 'Dr. Priya Venkatesh treats inflammatory skin conditions, pediatric eczema, pigment concerns, and hair loss using calm, minimal-step clinical regimens.',
+  },
+  {
+    id: 'doc-sanjay-desai',
+    name: 'Dr. Sanjay Desai',
+    photoSeed: 'doctor-sanjay-ortho',
+    qualifications: 'MBBS, MS (Orthopedics)',
+    specialization: 'Joint Care & Musculoskeletal Medicine',
+    departmentId: 'dept-orthopedics',
+    yearsExperience: 13,
+    consultationTimings: {
+      monday: '09:00 AM – 12:30 PM',
+      tuesday: '04:30 PM – 07:30 PM',
+      wednesday: '09:00 AM – 12:30 PM',
+      thursday: 'Closed',
+      friday: '04:30 PM – 07:30 PM',
+      saturday: '09:00 AM – 01:00 PM',
+      sunday: 'Closed',
+    },
+    availabilityStatus: 'on-leave',
+    fee: 800,
+    bio: 'Dr. Sanjay Desai evaluates knee, shoulder, and spine discomfort with an emphasis on conservative rehabilitation, ergonomic adjustment, and mobility preservation.',
+  },
+  {
+    id: 'doc-divya-balaji',
+    name: 'Dr. Divya Balaji',
+    photoSeed: 'doctor-divya-physio',
+    qualifications: 'BPT, MPT (Musculoskeletal Physiotherapy)',
+    specialization: 'Postural Rehab & Sports Recovery',
+    departmentId: 'dept-orthopedics',
+    yearsExperience: 8,
+    consultationTimings: {
+      monday: '08:30 AM – 01:00 PM',
+      tuesday: '08:30 AM – 01:00 PM',
+      wednesday: '08:30 AM – 01:00 PM',
+      thursday: '03:00 PM – 07:00 PM',
+      friday: '08:30 AM – 01:00 PM',
+      saturday: '09:00 AM – 02:00 PM',
+      sunday: 'Closed',
+    },
+    availabilityStatus: 'available',
+    fee: 550,
+    bio: 'Dr. Divya Balaji designs hands-on manual therapy and guided strength sessions for desk posture recovery, ligament healing, and gentle senior balance training.',
+  },
+];
+
+export const SEED_SERVICES: ServiceItem[] = [
+  {
+    id: 'srv-annual-health-review',
+    departmentId: 'dept-general-medicine',
+    name: 'Comprehensive Annual Health Review',
+    description: 'Head-to-toe physician evaluation paired with baseline blood, thyroid, and metabolic panels.',
+    treatmentInfo: 'Includes a 30-minute physical examination, fasting blood work coordination, and a personalized lifestyle care plan.',
+    fee: 1800,
+    durationMinutes: 45,
+    photoSeed: 'service-health-check',
+  },
+  {
+    id: 'srv-diabetes-hypertension',
+    departmentId: 'dept-general-medicine',
+    name: 'Diabetes & Blood Pressure Clinic',
+    description: 'Structured quarterly follow-ups to stabilize HbA1c, blood pressure, and kidney markers.',
+    treatmentInfo: 'Medication review, home monitoring log calibration, and practical South Indian meal guidance.',
+    fee: 700,
+    durationMinutes: 30,
+    photoSeed: 'service-metabolic-care',
+  },
+  {
+    id: 'srv-child-immunization',
+    departmentId: 'dept-pediatrics',
+    name: 'Child Immunization & Growth Check',
+    description: 'Scheduled pediatric vaccinations with height, weight, and developmental milestone tracking.',
+    treatmentInfo: 'Administered in a quiet pediatric room with digital vaccine record updates and parent aftercare instructions.',
+    fee: 650,
+    durationMinutes: 25,
+    photoSeed: 'service-child-vaccine',
+  },
+  {
+    id: 'srv-pediatric-allergy',
+    departmentId: 'dept-pediatrics',
+    name: 'Pediatric Respiratory & Allergy Care',
+    description: 'Gentle evaluation for recurring childhood cough, wheezing, and seasonal allergic rhinitis.',
+    treatmentInfo: 'Includes lung auscultation, inhaler technique coaching if needed, and environmental trigger planning.',
+    fee: 750,
+    durationMinutes: 30,
+    photoSeed: 'service-child-breathing',
+  },
+  {
+    id: 'srv-antenatal-care',
+    departmentId: 'dept-womens-health',
+    name: 'Antenatal & Trimester Wellness Visit',
+    description: 'Supportive prenatal monitoring, nutrition counseling, and trimester screening guidance.',
+    treatmentInfo: 'Blood pressure, fetal growth review, iron/calcium supplementation planning, and birth preparation Q&A.',
+    fee: 900,
+    durationMinutes: 35,
+    photoSeed: 'service-antenatal-care',
+  },
+  {
+    id: 'srv-womens-preventive',
+    departmentId: 'dept-womens-health',
+    name: 'Preventive Cervical & Breast Screening',
+    description: 'Private, calm routine gynecological screening and hormonal health consultation.',
+    treatmentInfo: 'Performed with full patient comfort, clear sample turnaround timelines, and follow-up explanation.',
+    fee: 1400,
+    durationMinutes: 30,
+    photoSeed: 'service-womens-screening',
+  },
+  {
+    id: 'srv-ecg-cardiac-risk',
+    departmentId: 'dept-cardiology',
+    name: 'Resting ECG & Cardiac Risk Assessment',
+    description: 'Same-visit 12-lead ECG reading with cardiologist review of heart rhythm and lipid profile.',
+    treatmentInfo: 'Non-invasive 15-minute recording followed by immediate consultation with preventive guidance.',
+    fee: 1200,
+    durationMinutes: 30,
+    photoSeed: 'service-ecg-heart',
+  },
+  {
+    id: 'srv-echocardiography',
+    departmentId: 'dept-cardiology',
+    name: '2D Echocardiogram Consultation',
+    description: 'Ultrasound imaging of heart valves and pumping function for breathlessness or blood pressure care.',
+    treatmentInfo: 'Painless ultrasound scan interpreted directly by our preventive cardiologist with printed report.',
+    fee: 2400,
+    durationMinutes: 40,
+    photoSeed: 'service-echo-cardiology',
+  },
+  {
+    id: 'srv-eczema-allergy-skin',
+    departmentId: 'dept-dermatology',
+    name: 'Eczema, Acne & Sensitive Skin Plan',
+    description: 'Targeted dermatological care designed to restore the skin barrier without harsh routines.',
+    treatmentInfo: 'Includes dermoscopic inspection, gentle topical prescription, and daily cleanser/sunscreen pairing.',
+    fee: 750,
+    durationMinutes: 25,
+    photoSeed: 'service-skin-calm',
+  },
+  {
+    id: 'srv-scalp-hair-eval',
+    departmentId: 'dept-dermatology',
+    name: 'Scalp & Hair Thinning Evaluation',
+    description: 'Root-cause assessment for seasonal hair shedding, dandruff, and nutritional deficiencies.',
+    treatmentInfo: 'Combines trichoscopy scalp imaging with targeted blood marker checks and topical care.',
+    fee: 850,
+    durationMinutes: 30,
+    photoSeed: 'service-scalp-care',
+  },
+  {
+    id: 'srv-joint-mobility',
+    departmentId: 'dept-orthopedics',
+    name: 'Joint Pain & Spine Assessment',
+    description: 'Focused orthopedic consultation for knee stiffness, shoulder pain, and lower back strain.',
+    treatmentInfo: 'Physical range-of-motion testing, X-ray review when indicated, and non-surgical recovery planning.',
+    fee: 800,
+    durationMinutes: 30,
+    photoSeed: 'service-joint-care',
+  },
+  {
+    id: 'srv-guided-physiotherapy',
+    departmentId: 'dept-orthopedics',
+    name: 'Guided Physiotherapy Session',
+    description: 'One-on-one manual therapy and progressive strengthening tailored to your daily routine.',
+    treatmentInfo: '45-minute supervised mobility work plus a simple illustrated home exercise sheet.',
+    durationMinutes: 45,
+    photoSeed: 'service-physio-session',
+  },
+];
+
+export const SEED_GALLERY: GalleryItem[] = [
+  {
+    id: 'gal-reception-lounge',
+    title: 'Sunlit Reception Courtyard',
+    category: 'Waiting Spaces',
+    caption: 'Warm timber seating, indoor botanicals, and natural daylight welcome patients without hospital noise.',
+    photoSeed: 'gallery-reception-warm',
+  },
+  {
+    id: 'gal-consult-suite',
+    title: 'Private Consultation Suite',
+    category: 'Consultation Rooms',
+    caption: 'Quiet, acoustic-softened rooms built for calm, unhurried conversations with your physician.',
+    photoSeed: 'gallery-consult-room',
+  },
+  {
+    id: 'gal-pediatric-corner',
+    title: 'Pediatric Reading Nook',
+    category: 'Pediatrics',
+    caption: 'Low wooden bookshelves and gentle earthy tones help children feel relaxed before checkups.',
+    photoSeed: 'gallery-pediatric-nook',
+  },
+  {
+    id: 'gal-diagnostics-bay',
+    title: 'On-Site Diagnostics & Phlebotomy',
+    category: 'Diagnostics',
+    caption: 'Morning blood collection and resting ECG testing completed in one calm ground-floor suite.',
+    photoSeed: 'gallery-diagnostics-lab',
+  },
+  {
+    id: 'gal-physio-studio',
+    title: 'Movement & Physiotherapy Studio',
+    category: 'Rehabilitation',
+    caption: 'Open floor mats, posture mirrors, and supportive mobility equipment bathed in soft afternoon light.',
+    photoSeed: 'gallery-physio-studio',
+  },
+  {
+    id: 'gal-herbal-courtyard',
+    title: 'Shaded Garden Veranda',
+    category: 'Outdoor Grounds',
+    caption: 'A quiet outdoor seating veranda surrounded by neem and curry leaf trees for resting families.',
+    photoSeed: 'gallery-garden-veranda',
+  },
+];
+
+export const SEED_TESTIMONIALS: Testimonial[] = [
+  {
+    id: 'test-1',
+    patientName: 'Lakshmi Narayanan',
+    visitContext: 'Annual Preventive Checkup',
+    departmentId: 'dept-general-medicine',
+    rating: 5,
+    quote:
+      'Dr. Ananya Rao took the time to explain every single lab value clearly without rushing. The reception felt more like a quiet home library than a clinic.',
+    date: '2026-10-14',
+  },
+  {
+    id: 'test-2',
+    patientName: 'Rohan & Deepa Iyer',
+    visitContext: 'Infant Vaccination Visit',
+    departmentId: 'dept-pediatrics',
+    rating: 5,
+    quote:
+      'Our son used to cry before every appointment elsewhere. Dr. Meera Krishnan’s calm voice and the warm pediatric room made a world of difference.',
+    date: '2026-09-28',
+  },
+  {
+    id: 'test-3',
+    patientName: 'Shruti Parthasarathy',
+    visitContext: 'Antenatal Follow-Up',
+    departmentId: 'dept-womens-health',
+    rating: 5,
+    quote:
+      'Every trimester question was answered with patience and practical advice. Appointment reminders and minimal wait times reduced so much stress.',
+    date: '2026-10-02',
+  },
+  {
+    id: 'test-4',
+    patientName: 'Vijayaraghavan S.',
+    visitContext: 'Blood Pressure & ECG Review',
+    departmentId: 'dept-cardiology',
+    rating: 5,
+    quote:
+      'Having my resting ECG and cardiologist review in the same morning saved an entire day of hospital queues. Clear, reassuring guidance throughout.',
+    date: '2026-08-19',
+  },
+  {
+    id: 'test-5',
+    patientName: 'Nandini Rajagopal',
+    visitContext: 'Sensitive Skin Consultation',
+    departmentId: 'dept-dermatology',
+    rating: 5,
+    quote:
+      'Instead of an overwhelming list of creams, Dr. Priya Venkatesh gave me a three-step routine that calmed my skin flare-ups within three weeks.',
+    date: '2026-11-05',
+  },
+  {
+    id: 'test-6',
+    patientName: 'Arjun & Kamala Murthy',
+    visitContext: 'Knee Physiotherapy Program',
+    departmentId: 'dept-orthopedics',
+    rating: 5,
+    quote:
+      'My mother regained confidence climbing stairs after six guided sessions with Dr. Divya Balaji. Thoughtful pacing and attentive supervision.',
+    date: '2026-10-22',
+  },
+];
+
+export const SEED_FAQS: FAQItem[] = [
+  {
+    id: 'faq-1',
+    category: 'Appointments',
+    question: 'Do I need a prior appointment, or are walk-in visits welcome?',
+    answer:
+      'Scheduled appointments help us keep waiting room times under 15 minutes, so we strongly encourage booking online or via phone. However, we reserve limited same-day slots each morning for urgent fevers and acute concerns.',
+  },
+  {
+    id: 'faq-2',
+    category: 'Appointments',
+    question: 'How early should I arrive before my consultation?',
+    answer:
+      'First-time visitors are encouraged to arrive 10 minutes early to complete brief registration details. Returning patients may arrive 5 minutes prior to their scheduled slot.',
+  },
+  {
+    id: 'faq-3',
+    category: 'Preparation',
+    question: 'What should I bring to my first visit?',
+    answer:
+      'Please carry a valid photo ID, your current list of medications or supplements, and any recent laboratory reports or imaging summaries from the past six months.',
+  },
+  {
+    id: 'faq-4',
+    category: 'Diagnostics',
+    question: 'Is morning fasting blood collection available at the clinic?',
+    answer:
+      'Yes. Our on-site phlebotomy suite opens at 7:45 AM Monday through Saturday for fasting blood glucose, lipid panels, thyroid tests, and annual preventive packages.',
+  },
+  {
+    id: 'faq-5',
+    category: 'Billing',
+    question: 'What payment methods are accepted for consultations and tests?',
+    answer:
+      'We accept UPI, debit and credit cards, and cash at the front desk. Itemized receipts are generated immediately for personal records and employer reimbursement.',
+  },
+  {
+    id: 'faq-6',
+    category: 'Pediatric Care',
+    question: 'Are childhood vaccines stored on-site with temperature monitoring?',
+    answer:
+      'Yes. All pediatric vaccines are maintained in dedicated medical-grade refrigerators with continuous digital temperature logging.',
+  },
+  {
+    id: 'faq-7',
+    category: 'Scheduling',
+    question: 'How can I reschedule or cancel an appointment?',
+    answer:
+      'You can message our reception desk via WhatsApp or call us at least 4 hours before your visit to move your slot to another convenient time with no rescheduling fee.',
+  },
+  {
+    id: 'faq-8',
+    category: 'Accessibility',
+    question: 'Is the clinic wheelchair-accessible with parking nearby?',
+    answer:
+      'Yes. Step-free ramp access, wide consultation doorways, an elevator to the first and second floors, and dedicated patient drop-off parking are available at our entrance.',
+  },
+];
+
+export const SEED_BLOG_POSTS: BlogPost[] = [
+  {
+    id: 'blog-preventive-blood-markers',
+    title: 'Five Baseline Blood Markers Worth Checking Once a Year',
+    excerpt:
+      'Understanding fasting glucose, HbA1c, lipid ratios, thyroid balance, and vitamin D before symptoms appear.',
+    content: [
+      'Annual preventive testing works best when it is calm, consistent, and interpreted alongside how you actually feel day to day. Rather than ordering dozens of unnecessary panels, five steady markers tell most of the story for adults.',
+      'Checking HbA1c alongside fasting glucose highlights three-month blood sugar trends early enough for gentle meal and walking adjustments to make a meaningful difference.',
+      'Similarly, pairing a complete lipid profile with thyroid-stimulating hormone (TSH) and Vitamin D levels helps uncover subtle causes of afternoon fatigue, joint heaviness, or sleep shifts well before they escalate.',
+    ],
+    authorDoctorId: 'doc-ananya-rao',
+    authorName: 'Dr. Ananya Rao',
+    category: 'Preventive Care',
+    publishedAt: '2026-10-18',
+    readTimeMinutes: 4,
+    photoSeed: 'blog-preventive-labs',
+  },
+  {
+    id: 'blog-monsoon-pediatric-care',
+    title: 'Helping Young Children Stay Comfortable Through Seasonal Shifts',
+    excerpt:
+      'Practical hydration, indoor air habits, and clear signs for when a mild childhood fever needs a pediatric check.',
+    content: [
+      'Changes between warm afternoons and cool coastal evenings often trigger mild upper respiratory colds in school-age children. Most resolve with rest, warm fluids, and saline nasal care.',
+      'Keep rooms lightly ventilated, dress children in breathable cotton layers, and offer frequent small sips of water, coconut water, or clear soups rather than forcing heavy meals while appetite is low.',
+      'Schedule a pediatric visit promptly if a fever lasts beyond 48 hours, breathing looks rapid or labored, or a child becomes unusually drowsy and refuses fluids.',
+    ],
+    authorDoctorId: 'doc-meera-krishnan',
+    authorName: 'Dr. Meera Krishnan',
+    category: 'Pediatrics',
+    publishedAt: '2026-10-06',
+    readTimeMinutes: 3,
+    photoSeed: 'blog-child-seasonal-care',
+  },
+  {
+    id: 'blog-desk-posture-mobility',
+    title: 'Three Gentle Five-Minute Resets for Long Desk Workdays',
+    excerpt:
+      'Simple thoracic, wrist, and hip mobility breaks that ease afternoon neck stiffness without special equipment.',
+    content: [
+      'Neck and lower back discomfort rarely stems from one dramatic movement; it builds quietly over hours of leaning forward toward a laptop screen.',
+      'Once every 90 minutes, stand up for three slow shoulder-blade squeezes, a gentle seated spinal twist, and a 30-second calf stretch against a doorway. Consistency beats intensity every time.',
+      'Adjusting monitor height to eye level and keeping feet flat on the floor cuts upper-trapezius tension dramatically within two weeks.',
+    ],
+    authorDoctorId: 'doc-divya-balaji',
+    authorName: 'Dr. Divya Balaji',
+    category: 'Mobility & Rehab',
+    publishedAt: '2026-09-21',
+    readTimeMinutes: 4,
+    photoSeed: 'blog-desk-mobility',
+  },
+  {
+    id: 'blog-heart-healthy-walk',
+    title: 'Why Post-Meal Evening Walks Support Blood Pressure and Sleep',
+    excerpt:
+      'A moderate 20-minute evening walk smooths post-dinner glucose spikes and cues calmer overnight blood pressure.',
+    content: [
+      'You do not need grueling morning workouts to protect cardiovascular health. Research consistently shows that a relaxed 15-to-20-minute walk after dinner helps muscles absorb glucose naturally.',
+      'Over several weeks, steady evening movement improves arterial elasticity, eases digestion, and prepares the nervous system for deeper rest.',
+      'Start at a conversational pace on level ground, wear supportive footwear, and track how your energy feels over a month rather than chasing perfection in week one.',
+    ],
+    authorDoctorId: 'doc-arvind-menon',
+    authorName: 'Dr. Arvind Menon',
+    category: 'Heart Wellness',
+    publishedAt: '2026-09-04',
+    readTimeMinutes: 3,
+    photoSeed: 'blog-evening-walk',
+  },
+];
+
+export const SEED_SETTINGS: ClinicSettings = {
+  clinicName: CLINIC_NAME,
+  phone: PHONE,
+  whatsappNumber: WHATSAPP_NUMBER,
+  email: EMAIL,
+  address: ADDRESS,
+  emergencyNote:
+    'For life-threatening emergencies, please visit the nearest 24-hour hospital emergency unit immediately.',
+  socialLinks: { ...SOCIAL_LINKS },
+  workingHours: DEFAULT_HOURS.map((item) => ({ ...item })),
+  content: {
+    heroHeadline: {
+      en: 'Calm, attentive healthcare for every stage of life.',
+      ta: 'வாழ்க்கையின் ஒவ்வொரு கட்டத்திற்கும் அமைதியான, அக்கறையான மருத்துவ பராமரிப்பு.',
+    },
+    heroDescription: {
+      en: 'Unhurried consultations, preventive diagnostics, and warm clinical spaces designed to put your family at ease from the moment you arrive.',
+      ta: 'நீங்கள் உள்ளே நுழையும் தருணத்திலிருந்தே உங்கள் குடும்பத்திற்கு மன அமைதியைத் தரும் நிதானமான மருத்துவ ஆலோசனைகள், தடுப்புப் பரிசோதனைகள் மற்றும் இனிமையான மருத்துவச் சூழல்.',
+    },
+    aboutHeading: {
+      en: 'Rooted in unhurried, human-centered medicine',
+      ta: 'அவசரமற்ற, மனிதநேய மருத்துவத்தில் வேரூன்றியது',
+    },
+    aboutParagraphOne: {
+      en: 'Medical Clinic brings primary family physicians, pediatricians, women’s health specialists, cardiologists, dermatologists, and physiotherapists together in one peaceful neighborhood sanctuary.',
+      ta: 'குடும்ப மருத்துவர்கள், குழந்தைகள் நல மருத்துவர்கள், மகளிர் நல நிபுணர்கள், இதய மருத்துவர்கள், தோல் மருத்துவர்கள் மற்றும் பிசியோதெரபி நிபுணர்கள் அனைவரும் ஒரே அமைதியான கூரையின் கீழ் இணைந்து சேவையாற்றுகிறார்கள்.',
+    },
+    aboutParagraphTwo: {
+      en: 'We keep waiting times brief, explain every test result in plain language, and focus on steady preventive habits alongside timely clinical treatment.',
+      ta: 'காத்திருப்பு நேரத்தைக் குறைவாக வைத்து, ஒவ்வொரு பரிசோதனை முடிவையும் எளிய மொழியில் விளக்கி, தகுந்த சிகிச்சையுடன் நிலையான தடுப்புப் பழக்கவழக்கங்களுக்கும் முக்கியத்துவம் அளிக்கிறோம்.',
+    },
+  },
+};

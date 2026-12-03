@@ -1,0 +1,6 @@
+{
+  "name": "Medical Clinic",
+  "description": "Earthy, calm, multi-specialty Medical Clinic offering family consultations, preventive care, diagnostics, and online appointment booking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
